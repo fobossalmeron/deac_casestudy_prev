@@ -1,0 +1,3 @@
+{
+  "rewrites": [{ "source": "/", "destination": "/deacero-case-study.html" }]
+}
