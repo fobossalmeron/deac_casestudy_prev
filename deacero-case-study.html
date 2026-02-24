@@ -1,0 +1,1472 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DeAcero × Acueducto | Caso de Estudio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --green-deep: #1B3B33;
+            --green-dark: #0F2820;
+            --green-accent: #2A5247;
+            --cream: #F5F0E8;
+            --cream-muted: rgba(245, 240, 232, 0.7);
+            --lime: #D4E94A;
+            --lime-hover: #E5F76A;
+            --steel: #8B9A95;
+            --charcoal: #1A1A1A;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'DM Sans', -apple-system, sans-serif;
+            background: var(--green-deep);
+            color: var(--cream);
+            overflow-x: hidden;
+            line-height: 1.7;
+        }
+
+        /* Subtle noise texture overlay */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%' height='100%' filter='url(%23noise)'/%3E%3C/svg%3E");
+            opacity: 0.03;
+            pointer-events: none;
+            z-index: 1000;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            padding: 6rem 5rem;
+            position: relative;
+            background: linear-gradient(135deg, var(--green-deep) 0%, var(--green-dark) 50%, #0A1F18 100%);
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 60%;
+            height: 100%;
+            background: radial-gradient(ellipse at 80% 50%, rgba(42, 82, 71, 0.4) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .hero-content {
+            max-width: 620px;
+            z-index: 2;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(212, 233, 74, 0.1);
+            border: 1px solid rgba(212, 233, 74, 0.2);
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            color: var(--lime);
+            margin-bottom: 2rem;
+            animation: fadeInUp 0.8s ease both;
+        }
+
+        .badge::before {
+            content: '';
+            width: 8px;
+            height: 8px;
+            background: var(--lime);
+            border-radius: 50%;
+        }
+
+        h1 {
+            font-family: 'Instrument Serif', Georgia, serif;
+            font-size: clamp(2.8rem, 5vw, 4.2rem);
+            font-weight: 400;
+            line-height: 1.1;
+            letter-spacing: -0.02em;
+            margin-bottom: 1.5rem;
+            animation: fadeInUp 0.8s ease 0.1s both;
+        }
+
+        h1 .highlight {
+            color: var(--lime);
+            font-style: italic;
+        }
+
+        .hero-subtitle {
+            font-size: 1.2rem;
+            color: var(--cream-muted);
+            max-width: 500px;
+            margin-bottom: 3rem;
+            animation: fadeInUp 0.8s ease 0.2s both;
+            line-height: 1.7;
+        }
+
+        .hero-metrics {
+            display: flex;
+            gap: 3rem;
+            animation: fadeInUp 0.8s ease 0.3s both;
+        }
+
+        .metric {
+            position: relative;
+        }
+
+        .metric-value {
+            font-family: 'Instrument Serif', Georgia, serif;
+            font-size: 3.5rem;
+            font-weight: 400;
+            color: var(--cream);
+            line-height: 1;
+            display: flex;
+            align-items: baseline;
+        }
+
+        .metric-value .unit {
+            font-size: 1.5rem;
+            margin-left: 0.1em;
+            color: var(--lime);
+        }
+
+        .metric-label {
+            font-size: 0.9rem;
+            color: var(--steel);
+            margin-top: 0.5rem;
+        }
+
+        /* Hero Mockups */
+        .hero-visual {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100%;
+        }
+
+        .mockup-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            height: 500px;
+        }
+
+        .app-card {
+            position: absolute;
+            background: linear-gradient(145deg, #ffffff 0%, #f8f9fa 100%);
+            border-radius: 16px;
+            box-shadow: 0 25px 80px rgba(0, 0, 0, 0.3), 0 10px 30px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.4s ease;
+        }
+
+        .app-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 35px 100px rgba(0, 0, 0, 0.35), 0 15px 40px rgba(0, 0, 0, 0.25);
+        }
+
+        .app-card-header {
+            background: var(--charcoal);
+            padding: 1rem 1.25rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .app-card-dots {
+            display: flex;
+            gap: 6px;
+        }
+
+        .app-card-dots span {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #3c3c3c;
+        }
+
+        .app-card-dots span:first-child { background: #ff5f57; }
+        .app-card-dots span:nth-child(2) { background: #ffbd2e; }
+        .app-card-dots span:last-child { background: #28ca41; }
+
+        .app-card-title {
+            font-size: 0.8rem;
+            color: #999;
+            margin-left: auto;
+        }
+
+        .app-card-content {
+            padding: 1.25rem;
+            color: var(--charcoal);
+        }
+
+        /* Main dashboard card */
+        .card-hub {
+            width: 380px;
+            top: 20px;
+            right: 20px;
+            z-index: 4;
+            animation: floatIn 1s ease 0.3s both;
+        }
+
+        .hub-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+        }
+
+        .hub-logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 600;
+            font-size: 1rem;
+        }
+
+        .hub-logo-icon {
+            width: 32px;
+            height: 32px;
+            background: linear-gradient(135deg, var(--green-deep), var(--green-accent));
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 0.75rem;
+        }
+
+        .hub-stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.75rem;
+            margin-top: 1rem;
+        }
+
+        .hub-stat {
+            background: #f5f7f6;
+            padding: 1rem;
+            border-radius: 10px;
+        }
+
+        .hub-stat-value {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--green-deep);
+        }
+
+        .hub-stat-label {
+            font-size: 0.75rem;
+            color: #666;
+            margin-top: 0.25rem;
+        }
+
+        /* Chatbot card */
+        .card-chat {
+            width: 260px;
+            top: 180px;
+            left: 0;
+            z-index: 3;
+            animation: floatIn 1s ease 0.5s both;
+        }
+
+        .chat-messages {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .chat-msg {
+            padding: 0.75rem 1rem;
+            border-radius: 12px;
+            font-size: 0.85rem;
+            line-height: 1.4;
+        }
+
+        .chat-msg.user {
+            background: var(--green-deep);
+            color: white;
+            margin-left: 2rem;
+            border-bottom-right-radius: 4px;
+        }
+
+        .chat-msg.bot {
+            background: #f0f2f1;
+            color: var(--charcoal);
+            margin-right: 2rem;
+            border-bottom-left-radius: 4px;
+        }
+
+        /* Estimator card */
+        .card-estimator {
+            width: 240px;
+            bottom: 40px;
+            right: 60px;
+            z-index: 2;
+            animation: floatIn 1s ease 0.7s both;
+        }
+
+        .estimator-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.6rem 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .estimator-item:last-child {
+            border-bottom: none;
+            font-weight: 600;
+            color: var(--green-deep);
+        }
+
+        .estimator-label {
+            font-size: 0.85rem;
+            color: #666;
+        }
+
+        .estimator-value {
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        /* Mobile mockup */
+        .card-mobile {
+            width: 140px;
+            height: 280px;
+            bottom: 60px;
+            left: 80px;
+            z-index: 5;
+            border-radius: 24px;
+            animation: floatIn 1s ease 0.9s both;
+        }
+
+        .card-mobile .app-card-header {
+            padding: 0.75rem;
+            justify-content: center;
+        }
+
+        .card-mobile .app-card-content {
+            padding: 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .mobile-nav {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .mobile-nav-item {
+            flex: 1;
+            height: 32px;
+            background: #f5f7f6;
+            border-radius: 6px;
+        }
+
+        .mobile-nav-item.active {
+            background: var(--green-deep);
+        }
+
+        .mobile-content {
+            flex: 1;
+            background: #f5f7f6;
+            border-radius: 8px;
+            padding: 0.75rem;
+        }
+
+        .mobile-line {
+            height: 6px;
+            background: #e0e3e2;
+            border-radius: 3px;
+            margin-bottom: 0.5rem;
+        }
+
+        .mobile-line:nth-child(2) { width: 80%; }
+        .mobile-line:nth-child(3) { width: 60%; }
+
+        /* Snapshot Section */
+        .snapshot {
+            padding: 5rem;
+            background: var(--green-dark);
+            position: relative;
+        }
+
+        .snapshot::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(245, 240, 232, 0.1), transparent);
+        }
+
+        .snapshot-grid {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .snapshot-item {
+            text-align: center;
+            padding: 1.5rem;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        .snapshot-item:hover {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: rgba(212, 233, 74, 0.2);
+            transform: translateY(-4px);
+        }
+
+        .snapshot-value {
+            font-family: 'Instrument Serif', Georgia, serif;
+            font-size: 1.75rem;
+            color: var(--cream);
+            margin-bottom: 0.5rem;
+        }
+
+        .snapshot-label {
+            font-size: 0.85rem;
+            color: var(--steel);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        /* Story Section */
+        .story {
+            padding: 8rem 5rem;
+            background: linear-gradient(180deg, var(--green-dark) 0%, var(--green-deep) 100%);
+        }
+
+        .story-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .section-label {
+            font-size: 0.85rem;
+            color: var(--lime);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 1.5rem;
+        }
+
+        .section-title {
+            font-family: 'Instrument Serif', Georgia, serif;
+            font-size: clamp(2rem, 4vw, 2.75rem);
+            font-weight: 400;
+            line-height: 1.25;
+            margin-bottom: 2rem;
+        }
+
+        .story-text {
+            font-size: 1.15rem;
+            color: var(--cream-muted);
+            line-height: 1.85;
+            margin-bottom: 2rem;
+        }
+
+        .story-text strong {
+            color: var(--cream);
+            font-weight: 500;
+        }
+
+        /* Partnership Section */
+        .partnership {
+            padding: 8rem 5rem;
+            background: var(--green-deep);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .partnership::before {
+            content: '';
+            position: absolute;
+            top: -200px;
+            right: -200px;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(212, 233, 74, 0.05) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .partnership-container {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .partnership-header {
+            max-width: 700px;
+            margin-bottom: 4rem;
+        }
+
+        .partnership-grid {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            gap: 3rem;
+            align-items: start;
+        }
+
+        .partner-column {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            padding: 2.5rem;
+            position: relative;
+        }
+
+        .partner-column::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--lime), var(--green-accent));
+            border-radius: 20px 20px 0 0;
+        }
+
+        .partner-logo {
+            font-family: 'Instrument Serif', Georgia, serif;
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .partner-logo-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--lime);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .partner-logo-icon svg {
+            width: 22px;
+            height: 22px;
+            stroke: var(--green-deep);
+        }
+
+        .partner-role {
+            font-size: 0.9rem;
+            color: var(--lime);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 1.5rem;
+        }
+
+        .partner-list {
+            list-style: none;
+        }
+
+        .partner-list li {
+            padding: 0.75rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            color: var(--cream-muted);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .partner-list li:last-child {
+            border-bottom: none;
+        }
+
+        .partner-list li::before {
+            content: '';
+            width: 6px;
+            height: 6px;
+            background: var(--lime);
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        .partnership-connector {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding-top: 4rem;
+        }
+
+        .connector-line {
+            width: 2px;
+            height: 80px;
+            background: linear-gradient(to bottom, transparent, var(--lime), transparent);
+        }
+
+        .connector-icon {
+            width: 56px;
+            height: 56px;
+            background: var(--lime);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 1rem 0;
+        }
+
+        .connector-icon svg {
+            width: 28px;
+            height: 28px;
+            stroke: var(--green-deep);
+        }
+
+        .connector-text {
+            font-family: 'Instrument Serif', Georgia, serif;
+            font-size: 1.1rem;
+            font-style: italic;
+            color: var(--cream-muted);
+            text-align: center;
+            max-width: 120px;
+        }
+
+        /* Products Section */
+        .products {
+            padding: 8rem 5rem;
+            background: linear-gradient(180deg, var(--green-deep) 0%, var(--green-dark) 100%);
+        }
+
+        .products-header {
+            max-width: 800px;
+            margin-bottom: 4rem;
+        }
+
+        .products-intro {
+            font-size: 1.15rem;
+            color: var(--cream-muted);
+            line-height: 1.8;
+            max-width: 650px;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+            max-width: 1100px;
+        }
+
+        .product-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            padding: 2.5rem;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--lime), var(--green-accent));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .product-card:hover {
+            background: rgba(255, 255, 255, 0.06);
+            border-color: rgba(212, 233, 74, 0.2);
+            transform: translateY(-4px);
+        }
+
+        .product-card:hover::before {
+            opacity: 1;
+        }
+
+        .product-icon {
+            width: 56px;
+            height: 56px;
+            background: linear-gradient(135deg, rgba(212, 233, 74, 0.15), rgba(212, 233, 74, 0.05));
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .product-icon svg {
+            width: 28px;
+            height: 28px;
+            stroke: var(--lime);
+        }
+
+        .product-number {
+            position: absolute;
+            top: 2rem;
+            right: 2rem;
+            font-family: 'Instrument Serif', Georgia, serif;
+            font-size: 3rem;
+            color: rgba(255, 255, 255, 0.05);
+            font-style: italic;
+        }
+
+        .product-title {
+            font-family: 'Instrument Serif', Georgia, serif;
+            font-size: 1.5rem;
+            font-weight: 400;
+            margin-bottom: 1rem;
+        }
+
+        .product-desc {
+            color: var(--cream-muted);
+            line-height: 1.7;
+        }
+
+        /* Impact Section */
+        .impact {
+            padding: 8rem 5rem;
+            background: var(--green-dark);
+        }
+
+        .impact-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .impact-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+
+        .impact-item {
+            padding: 2rem;
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .impact-value {
+            font-family: 'Instrument Serif', Georgia, serif;
+            font-size: 3rem;
+            color: var(--lime);
+            margin-bottom: 0.5rem;
+        }
+
+        .impact-title {
+            font-size: 1.1rem;
+            font-weight: 500;
+            margin-bottom: 0.75rem;
+        }
+
+        .impact-desc {
+            font-size: 0.95rem;
+            color: var(--cream-muted);
+            line-height: 1.6;
+        }
+
+        /* Quote Section */
+        .quote-section {
+            padding: 8rem 5rem;
+            background: var(--green-deep);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .quote-section::before {
+            content: '"';
+            position: absolute;
+            top: 2rem;
+            left: 4rem;
+            font-family: 'Instrument Serif', Georgia, serif;
+            font-size: 20rem;
+            color: rgba(212, 233, 74, 0.05);
+            line-height: 1;
+        }
+
+        .quote-container {
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .quote-text {
+            font-family: 'Instrument Serif', Georgia, serif;
+            font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+            font-weight: 400;
+            line-height: 1.4;
+            font-style: italic;
+            margin-bottom: 3rem;
+            color: var(--cream);
+        }
+
+        .quote-author {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .quote-avatar {
+            width: 64px;
+            height: 64px;
+            background: linear-gradient(135deg, var(--lime), var(--green-accent));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Instrument Serif', Georgia, serif;
+            font-size: 1.5rem;
+            color: var(--green-deep);
+            font-weight: 500;
+        }
+
+        .quote-author-info h4 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .quote-author-info p {
+            color: var(--steel);
+            font-size: 0.95rem;
+        }
+
+        /* Closing Section */
+        .closing {
+            padding: 8rem 5rem;
+            background: linear-gradient(180deg, var(--green-deep) 0%, var(--green-dark) 100%);
+        }
+
+        .closing-container {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .closing-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(212, 233, 74, 0.1);
+            border: 1px solid rgba(212, 233, 74, 0.2);
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            color: var(--lime);
+            margin-bottom: 2rem;
+        }
+
+        .closing-title {
+            font-family: 'Instrument Serif', Georgia, serif;
+            font-size: clamp(1.75rem, 3vw, 2.25rem);
+            font-weight: 400;
+            line-height: 1.4;
+            margin-bottom: 1.5rem;
+        }
+
+        .closing-text {
+            font-size: 1.1rem;
+            color: var(--cream-muted);
+            line-height: 1.8;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Footer */
+        footer {
+            padding: 3rem 5rem;
+            background: var(--green-dark);
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 600;
+            color: var(--cream);
+        }
+
+        .logo-icon {
+            width: 28px;
+            height: 28px;
+            background: var(--lime);
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .logo-icon svg {
+            width: 16px;
+            height: 16px;
+        }
+
+        .footer-copy {
+            color: var(--steel);
+            font-size: 0.85rem;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes floatIn {
+            from {
+                opacity: 0;
+                transform: translateY(40px) scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .card-hub { animation: floatIn 1s ease 0.3s both, float 6s ease-in-out 1.3s infinite; }
+        .card-chat { animation: floatIn 1s ease 0.5s both, float 6s ease-in-out 1.5s infinite; }
+        .card-estimator { animation: floatIn 1s ease 0.7s both, float 6s ease-in-out 1.7s infinite; }
+        .card-mobile { animation: floatIn 1s ease 0.9s both, float 6s ease-in-out 1.9s infinite; }
+
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .snapshot-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            .partnership-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            .partnership-connector {
+                flex-direction: row;
+                padding: 0;
+            }
+            .connector-line {
+                width: 80px;
+                height: 2px;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .hero {
+                grid-template-columns: 1fr;
+                padding: 5rem 3rem;
+                text-align: center;
+            }
+
+            .hero-content {
+                max-width: 100%;
+            }
+
+            .hero-subtitle {
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .hero-metrics {
+                justify-content: center;
+            }
+
+            .hero-visual {
+                display: none;
+            }
+
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .impact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .snapshot-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero, .snapshot, .story, .partnership, .products, .impact, .quote-section, .closing {
+                padding-left: 2rem;
+                padding-right: 2rem;
+            }
+
+            footer {
+                padding: 2rem;
+            }
+
+            .footer-content {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+
+            .snapshot-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-metrics {
+                flex-direction: column;
+                gap: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="badge">Caso de Estudio</div>
+            <h1>De 6 meses a 2.<br><span class="highlight">66% más rápido.</span></h1>
+            <p class="hero-subtitle">Cómo DeAcero, líder global en la industria del acero con más de 70 años de trayectoria, aceleró su transformación AI con un ecosistema de aplicaciones desarrolladas en tiempo récord.</p>
+
+            <div class="hero-metrics">
+                <div class="metric">
+                    <div class="metric-value">66<span class="unit">%</span></div>
+                    <div class="metric-label">Reducción en tiempo</div>
+                </div>
+                <div class="metric">
+                    <div class="metric-value">4<span class="unit">apps</span></div>
+                    <div class="metric-label">En 8 meses</div>
+                </div>
+                <div class="metric">
+                    <div class="metric-value">70<span class="unit">+</span></div>
+                    <div class="metric-label">Años de liderazgo</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="hero-visual">
+            <div class="mockup-container">
+                <!-- AI Hub Dashboard -->
+                <div class="app-card card-hub">
+                    <div class="app-card-header">
+                        <div class="app-card-dots">
+                            <span></span><span></span><span></span>
+                        </div>
+                        <span class="app-card-title">DeAcero AI Hub</span>
+                    </div>
+                    <div class="app-card-content">
+                        <div class="hub-header">
+                            <div class="hub-logo">
+                                <div class="hub-logo-icon">AI</div>
+                                AI Hub
+                            </div>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#999" stroke-width="2">
+                                <circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/>
+                            </svg>
+                        </div>
+                        <div class="hub-stats">
+                            <div class="hub-stat">
+                                <div class="hub-stat-value">2,847</div>
+                                <div class="hub-stat-label">Usuarios activos</div>
+                            </div>
+                            <div class="hub-stat">
+                                <div class="hub-stat-value">12.4k</div>
+                                <div class="hub-stat-label">Consultas / mes</div>
+                            </div>
+                            <div class="hub-stat">
+                                <div class="hub-stat-value">4</div>
+                                <div class="hub-stat-label">Apps activas</div>
+                            </div>
+                            <div class="hub-stat">
+                                <div class="hub-stat-value">98%</div>
+                                <div class="hub-stat-label">Uptime</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Chatbot -->
+                <div class="app-card card-chat">
+                    <div class="app-card-header">
+                        <div class="app-card-dots">
+                            <span></span><span></span><span></span>
+                        </div>
+                        <span class="app-card-title">Chatbot</span>
+                    </div>
+                    <div class="app-card-content">
+                        <div class="chat-messages">
+                            <div class="chat-msg user">¿Cuál es el status del proyecto Monterrey?</div>
+                            <div class="chat-msg bot">El proyecto tiene 85% de avance. La entrega está programada para el 15 de marzo.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Estimator -->
+                <div class="app-card card-estimator">
+                    <div class="app-card-header">
+                        <div class="app-card-dots">
+                            <span></span><span></span><span></span>
+                        </div>
+                        <span class="app-card-title">Estimador</span>
+                    </div>
+                    <div class="app-card-content">
+                        <div class="estimator-item">
+                            <span class="estimator-label">Varilla 3/8"</span>
+                            <span class="estimator-value">1,240 kg</span>
+                        </div>
+                        <div class="estimator-item">
+                            <span class="estimator-label">Alambre</span>
+                            <span class="estimator-value">85 kg</span>
+                        </div>
+                        <div class="estimator-item">
+                            <span class="estimator-label">Total</span>
+                            <span class="estimator-value">$186,400</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mobile App -->
+                <div class="app-card card-mobile">
+                    <div class="app-card-header">
+                        <span class="app-card-title" style="margin: 0 auto;">Bitácora</span>
+                    </div>
+                    <div class="app-card-content">
+                        <div class="mobile-nav">
+                            <div class="mobile-nav-item active"></div>
+                            <div class="mobile-nav-item"></div>
+                            <div class="mobile-nav-item"></div>
+                        </div>
+                        <div class="mobile-content">
+                            <div class="mobile-line"></div>
+                            <div class="mobile-line"></div>
+                            <div class="mobile-line"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Snapshot Section -->
+    <section class="snapshot">
+        <div class="snapshot-grid">
+            <div class="snapshot-item">
+                <div class="snapshot-value">DeAcero</div>
+                <div class="snapshot-label">Empresa</div>
+            </div>
+            <div class="snapshot-item">
+                <div class="snapshot-value">Acero</div>
+                <div class="snapshot-label">Industria</div>
+            </div>
+            <div class="snapshot-item">
+                <div class="snapshot-value">+70 años</div>
+                <div class="snapshot-label">Trayectoria</div>
+            </div>
+            <div class="snapshot-item">
+                <div class="snapshot-value">AI</div>
+                <div class="snapshot-label">Oportunidad</div>
+            </div>
+            <div class="snapshot-item">
+                <div class="snapshot-value">-66%</div>
+                <div class="snapshot-label">Tiempo</div>
+            </div>
+            <div class="snapshot-item">
+                <div class="snapshot-value">4 apps</div>
+                <div class="snapshot-label">Entregables</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Story Section: La Visión -->
+    <section class="story">
+        <div class="story-container">
+            <div class="section-label">La Visión</div>
+            <h2 class="section-title">Una empresa de 70 años que no espera a que el futuro la alcance</h2>
+            <p class="story-text">
+                Con más de 70 años liderando la fabricación y comercialización de acero largo y alambre en México y el mundo, DeAcero ha demostrado que <strong>la innovación constante es parte de su ADN</strong>.
+            </p>
+            <p class="story-text">
+                Cuando la inteligencia artificial comenzó a transformar industrias completas, el equipo de innovación de DeAcero identificó una oportunidad clara: no se trataba de adoptar AI por seguir una tendencia, sino de integrarla estratégicamente para fortalecer su posición de liderazgo.
+            </p>
+            <p class="story-text">
+                La visión era ambiciosa pero concreta: <strong>crear un ecosistema completo de herramientas de AI</strong> que potenciaran a sus equipos internos y aceleraran la toma de decisiones en toda la organización. Eduardo González, Group Head of AI Products and Innovation, y David Elizondo, Digital Product Manager de Innovation & AI Initiatives, lideraron esta iniciativa con una premisa fundamental: la velocidad de implementación sería clave para obtener ventaja competitiva real.
+            </p>
+        </div>
+    </section>
+
+    <!-- Partnership Section -->
+    <section class="partnership">
+        <div class="partnership-container">
+            <div class="partnership-header">
+                <div class="section-label">El Partnership</div>
+                <h2 class="section-title">Cada equipo enfocado en su expertise</h2>
+                <p class="products-intro">
+                    DeAcero contaba con la visión estratégica, el conocimiento profundo de su negocio y un equipo técnico sólido. Pero identificaron que para acelerar significativamente sus tiempos de despliegue, necesitaban un partner especializado. La colaboración se estructuró bajo un principio simple pero poderoso.
+                </p>
+            </div>
+
+            <div class="partnership-grid">
+                <div class="partner-column">
+                    <div class="partner-logo">
+                        <div class="partner-logo-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke-width="2">
+                                <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+                            </svg>
+                        </div>
+                        Acueducto
+                    </div>
+                    <div class="partner-role">UX + Frontend</div>
+                    <ul class="partner-list">
+                        <li>Diseño de experiencia de usuario</li>
+                        <li>Desarrollo frontend en Next.js</li>
+                        <li>Frameworks de desarrollo agéntico</li>
+                        <li>Equipo ágil de 1-2 personas dedicadas</li>
+                    </ul>
+                </div>
+
+                <div class="partnership-connector">
+                    <div class="connector-line"></div>
+                    <div class="connector-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke-width="2">
+                            <path d="M8 7h12M8 12h12M8 17h12M4 7h.01M4 12h.01M4 17h.01"/>
+                        </svg>
+                    </div>
+                    <div class="connector-text">Sin cuellos de botella</div>
+                    <div class="connector-line"></div>
+                </div>
+
+                <div class="partner-column">
+                    <div class="partner-logo">
+                        <div class="partner-logo-icon" style="background: var(--green-accent);">
+                            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" style="stroke: var(--cream);">
+                                <rect x="2" y="2" width="20" height="20" rx="2"/>
+                                <path d="M7 10h10M7 14h10"/>
+                            </svg>
+                        </div>
+                        DeAcero
+                    </div>
+                    <div class="partner-role">Backend + Negocio</div>
+                    <ul class="partner-list">
+                        <li>Conocimiento profundo del negocio</li>
+                        <li>Desarrollo de backend y endpoints</li>
+                        <li>Infraestructura y datos internos</li>
+                        <li>Definición de requerimientos</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="products">
+        <div class="products-header">
+            <div class="section-label">Los Productos</div>
+            <h2 class="section-title">4 aplicaciones de AI en 8 meses</h2>
+            <p class="products-intro">
+                Esta división de responsabilidades eliminó los cuellos de botella típicos donde un solo equipo intenta hacer todo. Mientras DeAcero avanzaba en la lógica de negocio, Acueducto iteraba en paralelo sobre las interfaces — apalancándose de frameworks de desarrollo agéntico que permiten a un equipo de 1-2 personas entregar lo que antes requería equipos mucho más grandes. El resultado: un ecosistema completo de herramientas que transforman cómo opera la organización.
+            </p>
+        </div>
+
+        <div class="products-grid">
+            <div class="product-card">
+                <span class="product-number">01</span>
+                <div class="product-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5">
+                        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                    </svg>
+                </div>
+                <h3 class="product-title">Chatbot interno</h3>
+                <p class="product-desc">Una versión propia tipo ChatGPT/Claude, adaptada a las necesidades específicas de DeAcero y conectada a sus sistemas internos.</p>
+            </div>
+
+            <div class="product-card">
+                <span class="product-number">02</span>
+                <div class="product-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5">
+                        <path d="M9 7h6m0 10v-3m-3 3h.01M21 21H3V3h18v18z"/>
+                    </svg>
+                </div>
+                <h3 class="product-title">Estimador de materiales</h3>
+                <p class="product-desc">Herramienta inteligente que agiliza la cotización de proyectos, reduciendo tiempo y errores en el proceso comercial.</p>
+            </div>
+
+            <div class="product-card">
+                <span class="product-number">03</span>
+                <div class="product-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                        <path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/>
+                    </svg>
+                </div>
+                <h3 class="product-title">Bitácora inteligente</h3>
+                <p class="product-desc">Sistema de chat contextual por proyecto que preserva todas las comunicaciones con clientes, eliminando la pérdida de información crítica.</p>
+            </div>
+
+            <div class="product-card">
+                <span class="product-number">04</span>
+                <div class="product-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5">
+                        <rect x="3" y="3" width="7" height="7"/>
+                        <rect x="14" y="3" width="7" height="7"/>
+                        <rect x="14" y="14" width="7" height="7"/>
+                        <rect x="3" y="14" width="7" height="7"/>
+                    </svg>
+                </div>
+                <h3 class="product-title">DeAcero AI Hub</h3>
+                <p class="product-desc">El portal central que unifica todo: acceso a todos los productos de AI, recepción de nuevas iniciativas por departamento, y estadísticas de uso en tiempo real.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Impact Section -->
+    <section class="impact">
+        <div class="impact-container">
+            <div class="section-label">El Impacto</div>
+            <h2 class="section-title">Resultados que superaron las expectativas</h2>
+
+            <div class="impact-grid">
+                <div class="impact-item">
+                    <div class="impact-value">66%</div>
+                    <div class="impact-title">Reducción en tiempo de despliegue</div>
+                    <div class="impact-desc">De 6 meses a 2 meses por aplicación. DeAcero puede probar, iterar y lanzar soluciones de AI tres veces más rápido.</div>
+                </div>
+                <div class="impact-item">
+                    <div class="impact-value">4 apps</div>
+                    <div class="impact-title">Productos en producción</div>
+                    <div class="impact-desc">No prototipos ni demos, sino productos funcionales siendo utilizados diariamente por equipos reales.</div>
+                </div>
+                <div class="impact-item">
+                    <div class="impact-value">+Adopción</div>
+                    <div class="impact-title">Usuarios activos</div>
+                    <div class="impact-desc">Mayor frecuencia de uso y significativamente menos resistencia al cambio en toda la organización.</div>
+                </div>
+                <div class="impact-item">
+                    <div class="impact-value">Continúa</div>
+                    <div class="impact-title">Relación activa</div>
+                    <div class="impact-desc">Después de 8 meses, la colaboración sigue. Lo que comenzó como un proyecto se convirtió en un partnership estratégico.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quote Section -->
+    <section class="quote-section">
+        <div class="quote-container">
+            <p class="quote-text">"Nunca nos había entendido una agencia como nos entiende Acueducto. Son el mejor estudio con el que he trabajado."</p>
+            <div class="quote-author">
+                <div class="quote-avatar">DE</div>
+                <div class="quote-author-info">
+                    <h4>David Elizondo</h4>
+                    <p>Digital Product Manager, Innovation & AI Initiatives</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Closing Section -->
+    <section class="closing">
+        <div class="closing-container">
+            <div class="closing-badge">La Conclusión</div>
+            <h2 class="closing-title">Cada quien en lo que es experto</h2>
+            <p class="closing-text">
+                En la era post-AI, los proyectos ya no tardan años — tardan meses, y a veces incluso semanas. La clave está en que cada equipo se concentre en lo que domina: DeAcero en su negocio y backend, Acueducto en experiencia de usuario y frontend. Cuando eliminas los cuellos de botella y te apalancas de las herramientas correctas, la velocidad deja de ser una aspiración y se convierte en el estándar.
+            </p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">
+                <div class="logo-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+                    </svg>
+                </div>
+                Acueducto
+            </div>
+            <p class="footer-copy">© 2026 Acueducto. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth reveal on scroll
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.product-card, .snapshot-item, .impact-item, .partner-column, .story-text').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(el);
+        });
+
+        // Parallax effect on mockups
+        document.addEventListener('mousemove', (e) => {
+            const cards = document.querySelectorAll('.app-card');
+            const x = (window.innerWidth / 2 - e.clientX) / 50;
+            const y = (window.innerHeight / 2 - e.clientY) / 50;
+
+            cards.forEach((card, i) => {
+                const factor = (i + 1) * 0.3;
+                card.style.transform = `translateY(${Math.sin(Date.now() / 1000 + i) * 10}px) rotateX(${y * factor}deg) rotateY(${x * factor}deg)`;
+            });
+        });
+    </script>
+</body>
+</html>
